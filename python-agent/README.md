@@ -7,6 +7,7 @@ Every agent has the same 5 parts. Each step adds some of them.
 | 1 | `step1_hello_gemini.py` (or `step1_hello.py` for Claude) | 1. Model, 2. Instructions | One question in, one answer out |
 | 2 | `step2_tools_gemini.py` | 3. Tools | The model **asks** to run `add_todo`; nothing runs yet |
 | 3 | `step3_agent_loop_gemini.py` | 4. Context, 5. The loop | think → act → look → repeat, until the task is done |
+| 4 | `step4_memory_gemini.py` | Memory | A chat that remembers earlier messages ("now mark it done"), and a to-do list saved in `todos.json` |
 
 `todo_tools.py` holds the tools: plain Python functions plus the descriptions the model reads.
 
@@ -37,4 +38,5 @@ export GEMINI_MODEL=<one of the names it printed>
 python step1_hello_gemini.py
 python step2_tools_gemini.py
 python step3_agent_loop_gemini.py "add buy milk and show my list"
+python step4_memory_gemini.py
 ```

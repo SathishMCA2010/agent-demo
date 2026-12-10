@@ -59,3 +59,19 @@ TOOL_SCHEMAS = [
         },
     },
 ]
+
+
+# ---- Long-term memory (used from Step 4) -------------------------------------
+# The list above lives in RAM and vanishes when the program ends.
+# These two functions keep it in a JSON file between runs.
+import json
+from pathlib import Path
+
+
+def load_todos(path: Path) -> None:
+    if path.exists():
+        TODOS[:] = json.loads(path.read_text())  # replace contents, keep the same list object
+
+
+def save_todos(path: Path) -> None:
+    path.write_text(json.dumps(TODOS, indent=2))
