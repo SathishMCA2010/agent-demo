@@ -8,7 +8,8 @@ TODOS: list[dict] = []  # in-memory store, like the Spring Boot app
 
 
 def add_todo(title: str) -> dict:
-    todo = {"id": len(TODOS) + 1, "title": title, "done": False}
+    next_id = max((t["id"] for t in TODOS), default=0) + 1  # not len()+1: ids must stay unique after deletes
+    todo = {"id": next_id, "title": title, "done": False}
     TODOS.append(todo)
     return todo
 
@@ -75,3 +76,40 @@ def load_todos(path: Path) -> None:
 
 def save_todos(path: Path) -> None:
     path.write_text(json.dumps(TODOS, indent=2))
+
+
+# ---- Risky tools (used from Step 5) --------------------------------------------
+# Kept OUT of TOOL_SCHEMAS on purpose: Steps 2-4 never see them.
+# Step 5 adds them to the menu together with a permission check.
+
+def delete_todo(id: int) -> dict:
+    for i, todo in enumerate(TODOS):
+        if todo["id"] == id:
+            return {"deleted": TODOS.pop(i)}
+    return {"error": f"No to-do with id {id}"}
+
+
+def clear_todos() -> dict:
+    count = len(TODOS)
+    TODOS.clear()
+    return {"deleted_count": count}
+
+
+RISKY_FUNCTIONS = {"delete_todo": delete_todo, "clear_todos": clear_todos}
+
+RISKY_SCHEMAS = [
+    {
+        "name": "delete_todo",
+        "description": "Permanently delete one to-do item, by its id.",
+        "parameters": {
+            "type": "object",
+            "properties": {"id": {"type": "integer", "description": "The to-do's id"}},
+            "required": ["id"],
+        },
+    },
+    {
+        "name": "clear_todos",
+        "description": "Permanently delete EVERY item on the to-do list.",
+        "parameters": {"type": "object", "properties": {}},
+    },
+]
