@@ -2,3 +2,7 @@ target/
 .idea/
 *.iml
 .vscode/
+
+# Mail digest: private output and guardrail state
+mail-digests/
+.claude/state/
