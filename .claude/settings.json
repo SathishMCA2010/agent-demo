@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Write(mail-digests/**)",
+      "Edit(mail-digests/**)"
+    ],
+    "deny": [
+      "Bash(git add mail-digests:*)",
+      "Read(.claude/state/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*[Gg]mail.*",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/gmail_guard.py\" pre" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*[Gg]mail.*",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/gmail_guard.py\" post" }
+        ]
+      }
+    ]
+  }
+}
