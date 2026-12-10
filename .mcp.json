@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "todo-api": {
+      "command": "python3",
+      "args": ["mcp/todo_api_server.py"],
+      "env": { "TODO_API_URL": "http://localhost:8080" }
+    }
+  }
+}

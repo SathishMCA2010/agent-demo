@@ -37,3 +37,8 @@ An agent file has two parts:
 2. **Instructions** below: the agent's own system prompt.
 
 Use it in Claude Code by asking: *"Use the springboot-reviewer agent to review my code."*
+
+## Claude Code setup
+
+This repository is also a working example of a full Claude Code setup: CLAUDE.md, a skill,
+two subagents, permissions, two hooks and an MCP server. See [USECASE.md](USECASE.md).

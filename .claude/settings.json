@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -q test:*)",
+      "Bash(mvn test:*)",
+      "Bash(mvn -q compile:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "mcp__todo-api__list_todos",
+      "mcp__todo-api__get_todo",
+      "mcp__todo-api__app_status"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(mvn spring-boot:run:*)",
+      "mcp__todo-api__create_todo",
+      "mcp__todo-api__delete_todo"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(git push origin main:*)",
+      "Read(./.env)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_files.py\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/compile_after_java_edit.py\"" }
+        ]
+      }
+    ]
+  }
+}
